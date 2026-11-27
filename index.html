@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>High Alert Drugs – Infographics</title>
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  :root{
+    --ink:#0d4f57; --teal:#16939a; --teal-2:#2bb3b1; --mint:#e7f5f4; --mint-2:#d3eeec;
+    --line:#bfe3e0; --text:#17323a; --muted:#4f6b70; --red:#e0533d;
+    --fs:15px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#c9d6d6}
+  body{font-family:"Sukhumvit Set","Thonburi","Noto Sans Thai",sans-serif;color:var(--text);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{width:210mm;height:297mm;margin:12px auto;background:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:11mm 10mm 0;
+    background:linear-gradient(180deg,#f3fafa 0,#fff 38%,#fff 100%)}
+  .single,.single body{background:#fff}.single .page{margin:0}
+  @media print{html,body{background:#fff}.page{margin:0;page-break-after:always;break-after:page}.page:last-child{page-break-after:auto;break-after:auto}}
+
+  /* header */
+  .hero{position:relative;border-radius:22px;background:linear-gradient(120deg,#dff2f1 0%,#eef8f8 60%,#f7fcfc 100%);padding:18px 24px 18px;min-height:52mm;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+  .hero .kicker{font-size:17px;color:var(--teal);font-weight:600;letter-spacing:.2px}
+  .hero .chip{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;color:#fff;background:var(--red);border-radius:99px;padding:2px 10px;vertical-align:3px}
+  .hero h1{font-family:"Avenir Next","Sukhumvit Set",sans-serif;font-weight:800;color:var(--ink);line-height:1.02;margin-top:4px;letter-spacing:-.5px;max-width:118mm}
+  .hero .strength{font-family:"Avenir Next","Sukhumvit Set",sans-serif;font-weight:700;color:var(--teal);font-size:21px;margin-top:8px;max-width:120mm;line-height:1.3}
+  .hero .group{font-size:13px;color:var(--muted);margin-top:6px}
+  .hero .art{position:absolute;right:6mm;top:50%;transform:translateY(-50%);width:62mm;height:48mm}
+
+  /* cards */
+  .cards{flex:1;display:flex;flex-direction:column;gap:3.2mm;padding:4.5mm 0 3.5mm;min-height:0}
+  .card{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:11px 18px 12px 92px;box-shadow:0 2px 0 rgba(22,147,154,.06)}
+  .card::before{content:"";position:absolute;left:-1.5px;top:-1.5px;bottom:-1.5px;width:9px;border-radius:16px 0 0 16px;background:var(--teal)}
+  .card .ic{position:absolute;left:24px;top:12px;width:52px;height:52px}
+  .card h2{font-size:calc(var(--fs) + 6px);font-weight:700;color:var(--ink);margin-bottom:4px;line-height:1.35}
+  .card .body{font-size:var(--fs);line-height:1.55}
+  .card ul{list-style:none}
+  .card li{position:relative;padding-left:18px;margin:1px 0}
+  .card li::before{content:"";position:absolute;left:3px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--teal)}
+  .card b{color:var(--ink)}
+  .card.grow{flex:1}
+  .measuring .card.grow{flex:none}
+  .sub{font-weight:700;color:var(--teal);margin-top:2px}
+  .mini{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:5px 0 4px 18px}
+  .mini div{background:var(--mint);border-radius:8px;padding:3px 7px;font-size:calc(var(--fs) - 2px);line-height:1.35;text-align:center}
+  .mini div span{display:block;color:var(--muted);font-size:calc(var(--fs) - 3.5px)}
+  .mini div strong{color:var(--ink)}
+  .mini.c3{grid-template-columns:repeat(5,1fr)}
+  .pk{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:2px;font-size:calc(var(--fs) + 1px)}
+  .pk dt{font-weight:700;color:var(--teal);white-space:nowrap}
+  .pk dd{color:var(--text)}
+  .na{color:var(--muted);font-style:italic}
+
+  .foot{background:var(--mint);margin:0 -10mm;padding:9px 10mm 10px;text-align:center;font-size:12.5px;color:var(--ink);display:flex;justify-content:space-between;align-items:center}
+  .foot .pg{font-weight:700;color:var(--teal)}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<!-- icon sprites -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-alert" viewBox="0 0 64 64">
+      <circle cx="30" cy="34" r="26" fill="#fff" stroke="#0d4f57" stroke-width="4"/>
+      <circle cx="30" cy="34" r="18" fill="#e0533d"/>
+      <circle cx="30" cy="34" r="11" fill="#fff"/>
+      <circle cx="30" cy="34" r="5" fill="#e0533d"/>
+      <path d="M30 34 L56 8" stroke="#0d4f57" stroke-width="4" stroke-linecap="round"/>
+      <path d="M50 6 l8 0 l0 8 M54 2 l0 8 l8 0" stroke="#0d4f57" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-warn" viewBox="0 0 64 64">
+      <path d="M32 6 L60 56 H4 Z" fill="#fff" stroke="#0d4f57" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M32 12 L54 52 H10 Z" fill="#fde3dd"/>
+      <rect x="29" y="24" width="6" height="17" rx="3" fill="#e0533d"/>
+      <circle cx="32" cy="47.5" r="3.5" fill="#e0533d"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 64 64">
+      <rect x="10" y="8" width="40" height="50" rx="5" fill="#fff" stroke="#0d4f57" stroke-width="4"/>
+      <rect x="21" y="4" width="18" height="9" rx="3" fill="#2bb3b1" stroke="#0d4f57" stroke-width="3"/>
+      <path d="M26 20 h8 v-0 M30 16 v8" stroke="#e0533d" stroke-width="4" stroke-linecap="round"/>
+      <path d="M18 32 h24 M18 40 h24 M18 48 h16" stroke="#2bb3b1" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M44 38 l12 4 v8 c0 7 -6 11 -12 13 c-6 -2 -12 -6 -12 -13 v-8 z" fill="#16939a" stroke="#0d4f57" stroke-width="2.5"/>
+      <path d="M39 50 l4 4 l7 -8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="27" fill="#fff" stroke="#16939a" stroke-width="5"/>
+      <g stroke="#0d4f57" stroke-width="2.5" stroke-linecap="round">
+        <path d="M32 9v5M32 50v5M9 32h5M50 32h5"/>
+      </g>
+      <path d="M32 18 V32 H42" stroke="#0d4f57" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="32" cy="32" r="3" fill="#0d4f57"/>
+    </symbol>
+  </defs>
+</svg>
+
+<script>
+/* ---------- content (from High_Alert_Drugs.docx; text kept as written) ---------- */
+const NARC_SIGNS = [
+  'Sedation score <b>≥ 2</b>',
+  'BP <b>&lt; 90/60 mmHg</b>',
+  'Respiratory rate (ตามอายุ) หากพบค่าอยู่นอกช่วงปกติให้รายงานแพทย์ทราบ',
+  {sub:'ค่าปกติของ Respiratory rate (breaths/min)'},
+  {grid:[['Premie','40-70'],['0-3 mo','30-60'],['3-6 mo','30-45'],['6-12 mo','25-40'],['1-3 yr','20-30'],['3-6 yr','20-25'],['6-12 yr','14-22'],['>12 yr','12-18']]},
+];
+const NARC_PREV = [
+  'Monitor respiratory rate (RR) และ sedation score',
+  'รายงานแพทย์ทันทีเมื่อพบสัญญาณเตือนเพื่อพิจารณาให้ <b>naloxone injection</b>',
+];
+const NARC_WHY = 'เป็นยาที่เสี่ยงต่อการ<b>กดการหายใจ</b>';
+
+const K_WHY = 'เสี่ยงต่อการเกิด ADR ที่รุนแรงจาก <b>hyperkalemia</b> เช่น muscle weakness, arrhythmia, bradycardia, heart block, cardiac arrest, mental confusion และ extravasation';
+const K_SIGNS = [
+  'Serum Potassium <b>&lt; 3.5</b> หรือ <b>&gt; 5.5 mmol/L</b>',
+  {sub:'Normal potassium by age สำหรับผู้ป่วยเด็ก (mmol/L)', grid5:true},
+  {grid:[['0-1 wk','3.2-5.5'],['1 wk-1 mo','3.4-6.0'],['1-6 mo','3.5-5.6'],['6 mo-1 yr','3.5-6.1'],['>1 yr','3.3-4.6']], c3:true},
+  'อาการของ hyperkalemia เช่น คลื่นไส้, ใจสั่น, หัวใจเต้นช้า, กล้ามเนื้ออ่อนแรง, อึดอัด, แน่นหน้าอก, ชาตามปลายมือปลายเท้า',
+];
+const K_PREV = [
+  '<b>ห้ามให้ยา direct IV push</b>',
+  'ตรวจติดตาม serum potassium 2-4 ชั่วโมงหลังการให้ยาและตรวจเป็นระยะตามความรุนแรงของผู้ป่วย',
+  'ติดตาม EKG ถ้าให้ intermittent infusion หรือ IV infusion อัตราเร็วมากกว่า <b>0.5 mEq/kg/hr</b> ในเด็กหรือมากกว่า <b>10 mEq/hr</b> ในผู้ใหญ่',
+  'ติดตาม HR, BP สม่ำเสมอ อย่างน้อยทุก 2 ชั่วโมง',
+  'ซักถามและติดตามอาการของ hyperkalemia เช่น คลื่นไส้, ใจสั่น, หัวใจเต้นช้า, กล้ามเนื้ออ่อนแรง, อึดอัด, แน่นหน้าอก, ชาตามปลายมือปลายเท้า',
+  'ตรวจสอบ Infusion pump เสมอ อย่างน้อยทุก 4 ชั่วโมง',
+  'ตรวจดูตำแหน่ง IV site',
+  'หากผู้ป่วยไตบกพร่องให้ลดขนาดยาลงครึ่งหนึ่ง',
+];
+
+const DRUGS = [
+ { group:'6. IV heparin', name:'Heparin', strength:'5,000 unit/ml ขวดละ 5 ml', form:'Injection', art:'vial', label:'Heparin',
+   why:'เสี่ยงต่อการเกิด<b>ภาวะเลือดออก</b>',
+   signs:['aPTT ratio ผิดปกติ (ค่า aPTT ควรอยู่ระหว่าง <b>50-70 วินาที</b> (1.5-2.5 เท่าของค่าปกติ)',
+          'อาการของภาวะเลือดออก เช่น จ้ำเลือด เลือดกำเดาไหล ปัสสาวะเป็นเลือด อุจจาระเป็นสีดำ ซึมลง ไม่รู้สึกตัว (อาการแสดงของเลือดออกในสมอง)'],
+   prev:['Monitor aPTT ก่อนให้ยาและหลังให้ยาทุก <b>4-6 ชั่วโมง</b> และเมื่อปรับขนาดยา',
+         'หลังจาก aPTT เข้าสู่เป้าหมายให้ตรวจทุก 24 ชั่วโมง',
+         'หากพบ aPTT ratio <b>&gt; 2.5 เท่า</b>หรือผู้ป่วยมีภาวะเลือดออกผิดปกติ พิจารณาหยุดยาไว้ก่อนและรายงานแพทย์ทันทีเพื่อพิจารณาให้ยา <b>protamine sulfate injection</b>',
+         'Monitor CBC ก่อนให้ยาและตรวจทุก 2-3 วัน เพื่อเฝ้าระวังการเกิด heparin induced thrombocytopenia (HIT)'],
+   pk:[['Onset','ทันที (IV)']] },
+
+ { group:'7. Warfarin tablet', name:'Warfarin', strength:'2 mg, 3 mg, 5 mg', form:'Tablet', art:'tablet', label:'Warfarin',
+   why:'เสี่ยงต่อการเกิด<b>ภาวะเลือดออก</b>',
+   signs:['INR <b>&gt; 3.5</b>','อาการของภาวะเลือดออก เช่น จ้ำเลือด เลือดกำเดา ปัสสาวะเป็นเลือด อุจจาระเป็นสีดำ'],
+   prev:['ระบุค่า INR ในใบสั่งยาหรือ Doctor’s order sheet ก่อนสั่งยา',
+         'ให้ Notify แพทย์ซ้ำหากมีการสั่งยามากกว่าวันละ 1 ครั้ง หรือขนาดยามากกว่า <b>10 mg ต่อวัน</b>',
+         'สอบถามผู้ป่วยเพศหญิงเรื่องการตั้งครรภ์ก่อนให้ยาทุกครั้ง',
+         'หากพบค่า INR สูงหรือผู้ป่วยมีอาการแสดงของเลือดออก ให้หยุดยาและรายงานแพทย์เพื่อพิจารณาให้ <b>vitamin K1</b> หรือ <b>FFP</b>'],
+   pk:[['Onset','24-72 ชั่วโมง'],['Time to peak','ประมาณ 4 ชั่วโมง'],['Full therapeutic effect','5-7 วัน'],['Duration','2-5 วัน']] },
+
+ { group:'8. IV Narcotic', name:'Morphine', strength:'10 mg/ml', form:'Injection', art:'vial', label:'Morphine',
+   why:NARC_WHY, signs:NARC_SIGNS, prev:NARC_PREV,
+   pk:[['Onset','5-10 นาที (IV), 10-30 นาที (IM, SC), 15-60 นาที (epidural, intrathecal)'],
+       ['Peak','50-90 นาที (SC), 30-60 นาที (IM), 20 นาที (IV)'],
+       ['Duration','3-5 ชั่วโมง (IV, IM, SC), 12-20 ชั่วโมง (epidural)']] },
+
+ { group:'8. IV Narcotic', name:'Pethidine', strength:'50 mg/ml', form:'Injection', art:'vial', label:'Pethidine',
+   why:NARC_WHY, signs:NARC_SIGNS, prev:NARC_PREV,
+   pk:[['Onset','5 นาที (IV), 10-15 นาที (IM, SC)'],['Peak','5-7 นาที (IV), 60 นาที (IM, SC)'],['Duration','2-3 ชั่วโมง (IV), 2-4 ชั่วโมง (IM, SC)']] },
+
+ { group:'8. IV Narcotic', name:'Fentanyl', strength:'50 mcg/ml in 2 ml, 50 mcg/ml in 10 ml', form:'Injection', art:'vial', label:'Fentanyl',
+   why:NARC_WHY, signs:NARC_SIGNS, prev:NARC_PREV,
+   pk:[['Onset','Adults: Analgesic: IM 7-8 minutes, IV: Almost immediate'],['Duration','IM: 1-2 hours, IV: 0.5-1 hour']] },
+
+ { group:'9. Chloral hydrate syrup', name:'Chloral hydrate', strength:'10% หรือ 100 mg/ml', form:'Syrup', art:'syrup', label:'Chloral',
+   why:'เสี่ยงต่อการเกิด ADR ที่รุนแรง ได้แก่ <b>bradycardia, respiratory depression, arrhythmia, hypotension, coma</b>',
+   signs:['RR <b>&lt; 10 ครั้ง/นาที</b>','Sedation score <b>≥ 2</b>'],
+   prev:['Monitor RR และ sedation score รายงานแพทย์ทันทีเมื่อพบสัญญาณเตือน'],
+   pk:null },
+
+ { group:'10. IV Electrolytes', name:'Calcium gluconate', strength:'10% ในสารละลาย 10 ml (100 mg/ml หรือ 1 gm/10 ml)<br>Ca 4.5 mEq ในสารละลาย 10 ml', form:'Injection', art:'amp', label:'Ca Gluc',
+   why:'เสี่ยงต่อการเกิด ADR ที่รุนแรง ได้แก่ arrhythmia, hypotension, cardiac arrest, extravasation, <b>hypercalcemia</b> อาจทำให้กล้ามเนื้ออ่อนแรง ปวดกระดูกได้',
+   signs:['Hypercalcemia, อาการปวดกระดูก กล้ามเนื้ออ่อนแรง'],
+   prev:['Monitor serum calcium, vital sign, urine output และ EKG',
+         'บริหาร calcium gluconate ช้า ๆ ไม่เกิน <b>200 mg/min (Adult)</b> และน้อยกว่า <b>100 mg/min (Pediatric)</b> เพื่อป้องกันการเกิด vasodilation, hypotension, bradycardia, syncope, cardiac arrhythmias, cardiac arrest',
+         'Monitor อาการที่สัมพันธ์กับการมี calcium สูง เช่น กล้ามเนื้ออ่อนแรง ปวดกระดูก',
+         'ตรวจดู IV site ทุก 1 ชั่วโมง'],
+   pk:[['Onset','ทันที'],['Duration','30 นาที ถึง 2 ชั่วโมง']] },
+
+ { group:'10. IV Electrolytes', name:'Potassium chloride', strength:'20 mEq/10 ml', form:'Injection', art:'amp', label:'KCl',
+   why:K_WHY, signs:K_SIGNS, prev:K_PREV, pk:null },
+
+ { group:'10. IV Electrolytes', name:'Potassium phosphate', strength:'20 mEq/20 ml', form:'Injection', art:'amp', label:'K Phos',
+   why:K_WHY, signs:K_SIGNS, prev:K_PREV, pk:null },
+
+ { group:'12. IV Regular Insulin', name:'Regular insulin', strength:'100 unit/ml ขวดละ 10 ml', form:'Injection', art:'vial', label:'Insulin',
+   why:'เสี่ยงต่อการเกิดภาวะน้ำตาลในเลือดต่ำผิดปกติ (<b>hypoglycemia</b>)',
+   signs:[{sub:'Hypoglycemia :'},'ใจสั่น, หน้ามืด, เหงื่อออกมาก, ซึมลง, หมดสติ',
+          'ค่าน้ำตาลในเลือด <b>≤ 70 mg/dl</b> (adult), <b>&lt; 60 mg/dl</b> (children), <b>&lt; 40 mg/dl</b> (newborn)'],
+   prev:['ไม่เขียนคำย่อ <b>U</b> ในการสั่งใช้ยา ควรเขียนคำเต็มว่า <b>unit</b>',
+         'หลังให้ยาควรตรวจ DTX อีกครั้งภายในเวลา 1-2 ชั่วโมง',
+         'การให้ยา IV infusion ทำให้เกิด potassium shift ได้ จึงควร monitor serum potassium เสมอ',
+         'หากพบผู้ป่วยมีอาการ hypoglycemia ให้เจาะน้ำตาลในเลือดทันที'],
+   pk:[['Onset','Approximately 30-60 minutes'],['Duration','IV 2-6 hours']] },
+];
+
+/* ---------- illustrations (one style, swapped by dosage form) ---------- */
+function art(kind,label){
+  const leaves = `
+    <g opacity=".9">
+      <path d="M18 150 C10 120 30 98 52 92 C50 118 40 140 18 150Z" fill="#bfe6e3"/>
+      <path d="M18 150 C30 128 40 112 52 92" stroke="#8fd0cb" stroke-width="2" fill="none"/>
+      <path d="M212 150 C224 124 210 100 186 92 C186 118 194 138 212 150Z" fill="#bfe6e3"/>
+      <path d="M212 150 C202 128 194 112 186 92" stroke="#8fd0cb" stroke-width="2" fill="none"/>
+    </g>
+    <circle cx="200" cy="40" r="22" fill="#fff" stroke="#bfe6e3" stroke-width="3"/>
+    <path d="M200 28v24M188 40h24" stroke="#2bb3b1" stroke-width="7" stroke-linecap="round"/>
+    <g stroke="#2bb3b1" stroke-width="4" stroke-linecap="round"><path d="M34 26 l10 10"/><path d="M26 50 h13"/><path d="M52 14 l3 13"/></g>`;
+  const tag = (x,y,w)=>`<rect x="${x}" y="${y}" width="${w}" height="34" rx="5" fill="#fff" stroke="#16939a" stroke-width="2"/>
+     <text x="${x+w/2}" y="${y+22}" text-anchor="middle" font-family="Avenir Next, Sukhumvit Set, sans-serif" font-weight="700" font-size="${label.length>6?11.5:13}" fill="#0d4f57">${label}</text>`;
+  let body='';
+  if(kind==='vial') body=`
+    <rect x="92" y="22" width="46" height="16" rx="4" fill="#8a96a0"/>
+    <rect x="98" y="36" width="34" height="12" fill="#cfd8dc"/>
+    <path d="M86 52 Q86 46 92 46 H138 Q144 46 144 52 V146 Q144 154 136 154 H94 Q86 154 86 146Z" fill="#eaf7fb" stroke="#0d4f57" stroke-width="3"/>
+    <rect x="89" y="118" width="52" height="33" rx="5" fill="#bfe6f1"/>
+    ${tag(88,72,54)}`;
+  if(kind==='amp') body=`
+    <path d="M104 18 Q115 8 126 18 L124 40 Q115 46 106 40Z" fill="#eaf7fb" stroke="#0d4f57" stroke-width="3"/>
+    <rect x="103" y="40" width="24" height="7" rx="3" fill="#2bb3b1"/>
+    <path d="M90 56 Q90 48 100 48 H130 Q140 48 140 56 V146 Q140 154 132 154 H98 Q90 154 90 146Z" fill="#eaf7fb" stroke="#0d4f57" stroke-width="3"/>
+    <rect x="93" y="120" width="44" height="31" rx="5" fill="#bfe6f1"/>
+    ${tag(84,76,62)}`;
+  if(kind==='syrup') body=`
+    <rect x="96" y="14" width="38" height="20" rx="4" fill="#16939a"/>
+    <rect x="100" y="32" width="30" height="14" fill="#eaf7fb" stroke="#0d4f57" stroke-width="3"/>
+    <path d="M100 46 Q80 54 80 74 V146 Q80 156 90 156 H140 Q150 156 150 146 V74 Q150 54 130 46Z" fill="#fff1e6" stroke="#0d4f57" stroke-width="3"/>
+    <path d="M83 112 H147 V146 Q147 153 140 153 H90 Q83 153 83 146Z" fill="#f7c89b"/>
+    ${tag(84,72,62)}`;
+  if(kind==='tablet') body=`
+    <rect x="62" y="40" width="106" height="110" rx="14" fill="#fff" stroke="#0d4f57" stroke-width="3"/>
+    ${tag(80,48,70)}
+    ${[0,1,2].map(r=>[0,1,2].map(c=>`<circle cx="${88+c*27}" cy="${100+r*0}" r="0"/>`).join('')).join('')}
+    <g>${[0,1].map(r=>[0,1,2].map(c=>`<ellipse cx="${88+c*27}" cy="${103+r*27}" rx="11" ry="10" fill="#bfe6f1" stroke="#16939a" stroke-width="2"/><path d="M${80+c*27} ${103+r*27} h16" stroke="#16939a" stroke-width="1.5"/>`).join('')).join('')}</g>`;
+  return `<svg class="art" viewBox="0 0 230 170">${leaves}${body}</svg>`;
+}
+
+/* ---------- render ---------- */
+function list(items){
+  let h='<ul>';
+  for(const it of items){
+    if(typeof it==='string') h+=`<li>${it}</li>`;
+    else if(it.sub) h+=`</ul><div class="sub">${it.sub}</div><ul>`;
+    else if(it.grid) h+=`</ul><div class="mini ${it.c3?'c3':''}">${it.grid.map(([k,v])=>`<div><span>${k.replace('>','&gt;')}</span><strong>${v}</strong></div>`).join('')}</div><ul>`;
+  }
+  return (h+'</ul>').replace(/<ul><\/ul>/g,'');
+}
+const card=(icon,title,inner,cls='')=>`<section class="card ${cls}"><svg class="ic"><use href="#${icon}"/></svg><h2>${title}</h2><div class="body">${inner}</div></section>`;
+
+const params=new URLSearchParams(location.search);
+const only=params.has('p')?+params.get('p'):null;
+const root=document.getElementById('root');
+if(only!==null) document.documentElement.classList.add('single');
+DRUGS.forEach((d,i)=>{
+  if(only!==null && only!==i+1) return;
+  const pk = d.pk ? `<dl class="pk">${d.pk.map(([k,v])=>`<dt>${k} :</dt><dd>${v}</dd>`).join('')}</dl>`
+                  : `<p class="na">ไม่มีข้อมูลเภสัชจลนศาสตร์ระบุไว้ในเอกสารต้นฉบับ</p>`;
+  const titleSize = d.name.length>16?40:d.name.length>11?48:58;
+  const el=document.createElement('article');
+  el.className='page';
+  el.innerHTML=`
+    <header class="hero">
+      <div class="kicker">แผ่นให้ความรู้ยา<span class="chip">HIGH ALERT DRUG</span></div>
+      <h1 style="font-size:${titleSize}px">${d.name}</h1>
+      <div class="strength" style="font-size:${d.strength.length>40?16:21}px">${d.strength} · ${d.form}</div>
+      <div class="group">กลุ่ม: ${d.group}</div>
+      ${art(d.art,d.label)}
+    </header>
+    <div class="cards">
+      ${card('i-alert','ทำไมต้อง Alert',`<p>${d.why}</p>`)}
+      ${card('i-warn','สัญญาณเตือนที่ต้องแจ้งแพทย์',list(d.signs))}
+      ${card('i-shield','การป้องกัน/ลดความรุนแรง',list(d.prev),'grow')}
+      ${card('i-clock','เภสัชจลนศาสตร์',pk)}
+    </div>
+    <footer class="foot"><span>สรุปจากเอกสารยาที่มีความเสี่ยงสูง (High Alert Drugs) • ตรวจสอบคำสั่งแพทย์และแนวทางหน่วยงานก่อนใช้จริง</span><span class="pg">${i+1}/${DRUGS.length}</span></footer>`;
+  root.appendChild(el);
+});
+
+/* auto-fit: shrink body text per page until everything fits on A4 */
+function fit(){
+  document.querySelectorAll('.page').forEach(p=>{
+    const cards=p.querySelector('.cards');
+    let fs=23;
+    p.style.setProperty('--fs',fs+'px');
+    cards.classList.add('measuring');
+    const over=()=>cards.scrollHeight > cards.clientHeight + 1;
+    while(over() && fs>10.5){ fs-=0.25; p.style.setProperty('--fs',fs+'px'); }
+    cards.classList.remove('measuring');
+  });
+  document.body.dataset.ready='1';
+}
+document.fonts.ready.then(fit);
+</script>
+</body>
+</html>
